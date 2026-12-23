@@ -8,11 +8,27 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api-client';
 import { toast } from 'sonner';
 import { PageSkeleton } from '@/components/ui/Skeleton';
-import { lineOnboardingCompleteKey, lineOnboardingStepKey } from '@/lib/line-onboarding';
+import { lineOnboardingCompleteKey, lineOnboardingStepKey, LINE_SETUP_GUIDE_PDF, SUPPORT_LINE_URL } from '@/lib/line-onboarding';
 
 const steps = ['มี LINE OA', 'เปิด Messaging API', 'ใส่ข้อมูล Channel', 'ตั้งค่า Webhook'];
 const managerURL = 'https://manager.line.biz/';
 const developersURL = 'https://developers.line.biz/console/';
+
+function SetupHelpLinks({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 ${className}`}>
+      <a href={LINE_SETUP_GUIDE_PDF} download="FlowSlip-LINE-OA-setup.pdf" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline">
+        <Download className="h-4 w-4" aria-hidden="true" />
+        ดาวน์โหลดคู่มือการตั้งค่า LINE OA (PDF)
+      </a>
+      <a href={SUPPORT_LINE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:underline">
+        <MessageSquare className="h-4 w-4" aria-hidden="true" />
+        ตั้งค่าไม่สำเร็จ? แอด LINE ทีมงานให้ช่วยตั้งค่า
+        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
 
 function MerchantLineContent() {
   const router = useRouter();
@@ -313,12 +329,7 @@ function MerchantLineContent() {
           </p>
         </div>
 
-        {!isOnboarding && (
-          <a href="/install_webhook.pdf" download="FlowSlip-LINE-OA-setup.pdf" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline">
-            <Download className="h-4 w-4" aria-hidden="true" />
-            ดาวน์โหลดคู่มือการตั้งค่า LINE OA (PDF)
-          </a>
-        )}
+        {!isOnboarding && <SetupHelpLinks />}
 
         {freeCreditsAvailable && (
           <div className="flex flex-col gap-3 border border-emerald-200 bg-emerald-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -346,10 +357,7 @@ function MerchantLineContent() {
               </div>
             </div>
 
-            <a href="/install_webhook.pdf" download="FlowSlip-LINE-OA-setup.pdf" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline">
-              <Download className="h-4 w-4" aria-hidden="true" />
-              ดาวน์โหลดคู่มือการตั้งค่า LINE OA (PDF)
-            </a>
+            <SetupHelpLinks className="mb-6" />
 
             <ol className="mb-8 grid grid-cols-4 gap-1 sm:gap-2" aria-label="ขั้นตอนการตั้งค่า LINE">
               {steps.map((label, index) => {

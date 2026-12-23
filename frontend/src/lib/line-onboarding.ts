@@ -2,6 +2,10 @@ import { api } from '@/lib/api-client';
 
 export const LINE_ONBOARDING_URL = '/dashboard/merchant/line?onboarding=1';
 
+// Our own support LINE OA — shown to merchants who get stuck during LINE setup.
+export const SUPPORT_LINE_URL = 'https://line.me/R/ti/p/@201lnswm';
+export const LINE_SETUP_GUIDE_PDF = '/install_webhook.pdf';
+
 export const lineOnboardingStepKey = (merchantId: string) => `line-onboarding-step:${merchantId}`;
 export const lineOnboardingCompleteKey = (merchantId: string) => `line-onboarding-complete:${merchantId}`;
 
